@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín 💜</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+background:linear-gradient(to bottom,#1a001f,#000);
+font-family:'Segoe UI',sans-serif;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* BRILLO SUAVE */
+body::before{
+content:"";
+position:absolute;
+width:800px;
+height:800px;
+background:radial-gradient(circle,rgba(255,182,193,0.15),transparent 70%);
+animation:brillo 8s ease-in-out infinite alternate;
+}
+@keyframes brillo{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+/* TÍTULO */
+.titulo{
+position:absolute;
+top:30px;
+font-size:clamp(28px,5vw,50px);
+background:linear-gradient(90deg,#ff9ad5,#ffffff,#ff9ad5);
+background-size:200%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:resplandor 4s linear infinite;
+text-align:center;
+}
+@keyframes resplandor{
+0%{background-position:0%;}
+100%{background-position:200%;}
+}
+
+/* CONTENEDOR */
+.container{
+display:flex;
+gap:60px;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:120px;
+}
+
+/* LIRIO */
+.lirio{
+position:relative;
+width:140px;
+height:240px;
+transform:scale(0);
+}
+
+@keyframes aparecer{
+to{transform:scale(1);}
+}
+
+.flor{
+position:relative;
+width:140px;
+height:140px;
+}
+
+.petalo{
+position:absolute;
+width:50px;
+height:90px;
+background:linear-gradient(to bottom,#ffb6f2,#d46aff);
+border-radius:50%;
+top:10px;
+left:45px;
+transform-origin:bottom center;
+opacity:0;
+animation:florecer 1.2s forwards;
+}
+@keyframes florecer{
+to{opacity:1;}
+}
+
+.centro{
+position:absolute;
+width:40px;
+height:40px;
+background:#ffd6ff;
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+box-shadow:0 0 15px pink;
+}
+
+/* TALLO */
+.tallo{
+position:absolute;
+width:8px;
+height:120px;
+background:linear-gradient(to bottom,#3cb371,#14532d);
+left:50%;
+transform:translateX(-50%);
+top:120px;
+border-radius:10px;
+}
+
+/* CARTA */
+.carta{
+margin-top:40px;
+width:90%;
+max-width:600px;
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+line-height:1.6;
+font-size:16px;
+opacity:0;
+transition:opacity 3s;
+text-align:center;
+}
+.carta.mostrar{
+opacity:1;
+}
+
+/* CORAZONES SUAVES */
+.corazon{
+position:absolute;
+font-size:18px;
+color:#ff69b4;
+opacity:0;
+animation:subir 4s linear forwards;
+}
+@keyframes subir{
+0%{opacity:1;transform:translateY(0);}
+100%{opacity:0;transform:translateY(-200px);}
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+.container{
+flex-direction:column;
+gap:30px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="titulo">Feliz San Valentín 💜</div>
+
+<div class="container">
+<div class="lirio"></div>
+<div class="lirio"></div>
+<div class="lirio"></div>
+</div>
+
+<div class="carta" id="carta">
+Hermana hermosa 💜<br><br>
+Feliz San Valentín.  
+Quiero que sepas que te quiero muchísimo  
+y que siempre voy a estar para ti.  
+
+Gracias por tu cariño, por tu apoyo  
+y por ser una persona tan especial en mi vida.  
+
+Eres un regalo muy grande para mí 🌷✨
+</div>
+
+<script>
+
+/* LIRIOS FLORECIENDO UNO TRAS OTRO */
+const lirios=document.querySelectorAll(".lirio");
+
+lirios.forEach((lirio,index)=>{
+setTimeout(()=>{
+lirio.style.animation="aparecer 2s forwards";
+
+let flor=document.createElement("div");
+flor.classList.add("flor");
+
+for(let i=0;i<6;i++){
+let petalo=document.createElement("div");
+petalo.classList.add("petalo");
+petalo.style.transform=`rotate(${i*60}deg)`;
+petalo.style.animationDelay=(i*0.3)+"s";
+flor.appendChild(petalo);
+}
+
+let centro=document.createElement("div");
+centro.classList.add("centro");
+flor.appendChild(centro);
+
+lirio.appendChild(flor);
+
+let tallo=document.createElement("div");
+tallo.classList.add("tallo");
+lirio.appendChild(tallo);
+
+},index*2500);
+});
+
+/* MOSTRAR CARTA */
+setTimeout(()=>{
+document.getElementById("carta").classList.add("mostrar");
+},8000);
+
+/* CORAZONES SUAVES */
+setInterval(()=>{
+let corazon=document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="💜";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.top="100vh";
+document.body.appendChild(corazon);
+setTimeout(()=>corazon.remove(),4000);
+},1500);
+
+</script>
+
+</body>
+</html>
